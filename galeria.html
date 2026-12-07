@@ -36,6 +36,12 @@
 .masonry-item:hover .overlay{opacity:1;}
 .overlay-label{font-family:'Fraunces',serif;font-style:italic;color:var(--white);font-size:0.9rem;}
 
+/* FOTO AMPLIADA */
+.lightbox{position:fixed;inset:0;z-index:9999;background:rgba(28,10,13,0.94);display:flex;flex-direction:column;align-items:center;padding:24px 16px;cursor:zoom-out;touch-action:none;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease;}
+.lightbox.open{opacity:1;visibility:visible;}
+.lightbox img{flex:1;min-height:0;width:100%;object-fit:contain;}
+.lightbox p{margin-top:16px;font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;color:var(--white);text-align:center;}
+
 .ig-band{background:var(--ink);text-align:center;padding:70px 5vw;}
 .ig-band h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--rose-soft);margin-bottom:12px;}
 .ig-band p{font-size:0.9rem;color:rgba(242,214,214,0.55);max-width:360px;margin:0 auto 28px;font-weight:300;}
@@ -192,18 +198,35 @@
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox">
+  <img id="lightboxImg" alt="">
+  <p id="lightboxText"></p>
+</div>
+
 <script src="js/main.js"></script>
 <script>
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    document.querySelectorAll('.masonry-item').forEach(item => {
-      item.style.display = (filter === 'all' || item.dataset.cat === filter) ? '' : 'none';
-    });
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxText = document.getElementById('lightboxText');
+
+function cerrarFoto() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.masonry-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const img = item.querySelector('img');
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightboxText.textContent = item.querySelector('.overlay-label').textContent;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
   });
 });
+
+lightbox.addEventListener('click', cerrarFoto);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarFoto(); });
 </script>
 </body>
 </html>
