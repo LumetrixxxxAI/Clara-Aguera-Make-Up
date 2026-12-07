@@ -27,11 +27,10 @@
 
 .about-inner{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;}
 .about-visual{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.about-card{border-radius:16px;background:var(--rose);border:1px solid rgba(184,8,8,0.12);display:flex;align-items:flex-end;padding:18px;aspect-ratio:1;overflow:hidden;transition:transform .4s ease,box-shadow .4s ease;cursor:pointer;min-height:220px;}
+.about-card{border-radius:16px;background:var(--rose);border:1px solid rgba(184,8,8,0.12);position:relative;aspect-ratio:1;overflow:hidden;transition:transform .4s ease,box-shadow .4s ease;cursor:pointer;min-width:0;}
 .about-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(184,8,8,0.1);}
-.about-card.tall{grid-row:span 2;aspect-ratio:auto;min-height:460px;}
-.about-card img{width:100%;height:100%;object-fit:cover;border-radius:10px;}
-.about-card span{font-family:'Fraunces',serif;font-style:italic;font-size:0.9rem;color:var(--crimson-d);opacity:0.65;}
+.about-card.tall{grid-row:span 2;aspect-ratio:auto;}
+.about-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .about-text .eyebrow{margin-bottom:18px;}
 .about-text h2{font-size:clamp(2rem,3.5vw,2.9rem);margin-bottom:22px;}
 .about-text p{color:var(--ink-soft);margin-bottom:14px;font-size:0.97rem;font-weight:300;}
@@ -105,7 +104,6 @@
   .services-grid{grid-template-columns:1fr;}
   .gallery-grid{grid-template-columns:1fr;}
   .about-stats{gap:24px;flex-wrap:wrap;}
-  .about-card.tall{min-height:300px;}
   .about-visual{max-width:100%;}
   .tarifas-cta{padding:70px 5vw;}
   section{padding:80px 0 70px;}
@@ -145,9 +143,9 @@
   <div class="container">
     <div class="about-inner">
       <div class="about-visual reveal">
-        <div class="about-card tall"><span>Añade foto aquí</span></div>
-        <div class="about-card"><span>Foto</span></div>
-        <div class="about-card"><span>Foto</span></div>
+        <div class="about-card tall"><img src="assets/img/sobre-mi-grande.jpeg" alt="Maquillaje de ojos en tonos lila"></div>
+        <div class="about-card"><img src="assets/img/sobre-mi-chica-1.jpeg" alt="Maquillaje con delineado azul" style="object-position:center 30%;"></div>
+        <div class="about-card"><img src="assets/img/sobre-mi-chica-2.jpeg" alt="Maquillando en pleno trabajo" style="object-position:center 35%;"></div>
       </div>
       <div class="about-text reveal">
         <span class="eyebrow">Sobre mí</span>
