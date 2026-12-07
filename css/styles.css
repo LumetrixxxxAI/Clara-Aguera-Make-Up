@@ -118,6 +118,7 @@ nav.links a.nav-cta::after { display: none; }
   font-style: italic; color: var(--ink); font-weight: 400;
 }
 .mobile-menu a:hover { color: var(--crimson); }
+.mobile-menu a.btn-dark, .mobile-menu a.btn-dark:hover { color: var(--white); }
 
 /* ── BOTONES ── */
 .btn {
