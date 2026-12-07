@@ -62,7 +62,13 @@ header.scrolled {
   padding: 14px 5vw;
   box-shadow: 0 1px 0 rgba(184,8,8,0.1);
 }
-.logo-img { height: 38px; border-radius: 14px; }
+.home-link {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #FDCBCC; color: var(--crimson);
+  transition: background .25s, color .25s;
+}
+.home-link:hover { background: var(--crimson); color: var(--white); }
 .logo-text {
   font-family: 'Fraunces', serif;
   font-style: italic;
