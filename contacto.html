@@ -55,14 +55,9 @@
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--crimson);}
 .field textarea{resize:vertical;min-height:80px;}
 .field select{cursor:pointer;}
-.submit-btn{width:100%;background:var(--crimson);color:var(--white);border:none;padding:17px;border-radius:40px;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;margin-top:6px;transition:background .3s,transform .3s;cursor:pointer;}
+.submit-btn{width:100%;background:var(--crimson);color:var(--white);border:none;padding:17px;border-radius:40px;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;margin-top:6px;transition:background .3s,transform .3s;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;}
 .submit-btn:hover{background:var(--crimson-d);transform:translateY(-2px);}
-
-.form-ok{display:none;text-align:center;padding:50px 20px;}
-.form-ok .ok-icon{width:60px;height:60px;background:rgba(184,8,8,0.08);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
-.form-ok .ok-icon svg{width:28px;height:28px;stroke:var(--crimson);fill:none;stroke-width:1.8;}
-.form-ok h3{font-size:1.6rem;margin-bottom:10px;}
-.form-ok p{color:var(--ink-soft);font-size:0.92rem;font-weight:300;}
+.submit-btn svg{width:20px;height:20px;fill:currentColor;flex-shrink:0;}
 
 .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:0.7rem;color:var(--ink-soft);font-weight:300;}
@@ -118,7 +113,7 @@
           <h3>Contacto directo</h3>
           <div class="cinfo-line">
             <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <a href="tel:+34600000000">+34 600 000 000</a>
+            <a href="tel:+34654483549">+34 654 48 35 49</a>
           </div>
           
           <div class="cinfo-line">
@@ -154,26 +149,17 @@
 
       <div class="reveal">
         <div class="contact-form">
-          <div class="form-ok" id="formOk">
-            <div class="ok-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-            <h3>¡Recibido!</h3>
-            <p>Gracias por escribirme. Te respondo en menos de 24 horas con todos los detalles.</p>
-          </div>
           <div id="formBody">
             <div class="form-title">Reserva tu cita</div>
-            <div class="form-subtitle">Rellena el formulario y te escribo en menos de 24h.</div>
+            <div class="form-subtitle">Rellena el formulario y envíamelo por WhatsApp. Te respondo en menos de 24h.</div>
             <div class="form-row">
-              <div class="field"><label>Nombre</label><input type="text" placeholder="Tu nombre" required></div>
-              <div class="field"><label>Apellidos</label><input type="text" placeholder="Tus apellidos"></div>
-            </div>
-            <div class="form-row">
-              <div class="field"><label>Email</label><input type="email" placeholder="tu@email.com" required></div>
-              <div class="field"><label>Teléfono</label><input type="tel" placeholder="+34 600 000 000"></div>
+              <div class="field"><label for="fNombre">Nombre</label><input type="text" id="fNombre" placeholder="Tu nombre" required></div>
+              <div class="field"><label for="fApellidos">Apellidos</label><input type="text" id="fApellidos" placeholder="Tus apellidos"></div>
             </div>
             <div class="form-row">
               <div class="field">
-                <label>Servicio</label>
-                <select required>
+                <label for="fServicio">Servicio</label>
+                <select id="fServicio" required>
                   <option value="">Selecciona un servicio...</option>
                   <option>Maquillaje de novia</option>
                   <option>Prueba de novia</option>
@@ -187,10 +173,13 @@
                   <option>Otro / consulta</option>
                 </select>
               </div>
-              <div class="field"><label>Fecha del evento</label><input type="date"></div>
+              <div class="field"><label for="fFecha">Fecha del evento</label><input type="date" id="fFecha"></div>
             </div>
-            <div class="field"><label>Cuéntame más</label><textarea placeholder="Tipo de evento, look que tienes en mente, zona de Málaga, dudas..."></textarea></div>
-            <button type="button" class="submit-btn" id="submitBtn">Enviar solicitud</button>
+            <div class="field"><label for="fMensaje">Cuéntame más</label><textarea id="fMensaje" placeholder="Tipo de evento, look que tienes en mente, zona de Málaga, dudas..."></textarea></div>
+            <button type="button" class="submit-btn" id="submitBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Consultar cita
+            </button>
             <div class="badge-row">
               <span class="badge">Respuesta en menos de 24h</span>
               <span class="badge">Sin compromiso</span>
@@ -220,7 +209,7 @@
         </div>
         <div class="footer-col">
           <h4>Contacto</h4>
-          <span>+34 600 000 000</span>
+          <span>+34 654 48 35 49</span>
           <span>Málaga, España</span>
           <div class="social-row" style="margin-top:14px;">
             <a href="https://www.instagram.com/claraagueramakeup/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
@@ -238,12 +227,24 @@
 
 <script src="js/main.js"></script>
 <script>
+const WHATSAPP = '34654483549'; // prefijo 34 + número, sin espacios ni "+"
+
 document.getElementById('submitBtn').addEventListener('click', function() {
-  const email = document.querySelector('input[type="email"]').value;
-  const nombre = document.querySelector('input[type="text"]').value;
-  if (!nombre || !email) { alert('Por favor rellena al menos tu nombre y email.'); return; }
-  document.getElementById('formBody').style.display = 'none';
-  document.getElementById('formOk').style.display = 'block';
+  const valor = id => document.getElementById(id).value.trim();
+  const nombre = valor('fNombre');
+  const servicio = valor('fServicio');
+  if (!nombre || !servicio) { alert('Por favor rellena al menos tu nombre y el servicio.'); return; }
+
+  const apellidos = valor('fApellidos');
+  const fecha = valor('fFecha');
+  const mensaje = valor('fMensaje');
+
+  let texto = '¡Hola Clara! Soy ' + [nombre, apellidos].filter(Boolean).join(' ') + ' y quiero consultar una cita.';
+  texto += '\n\nServicio: ' + servicio;
+  if (fecha) texto += '\nFecha del evento: ' + fecha.split('-').reverse().join('/');
+  if (mensaje) texto += '\n\n' + mensaje;
+
+  window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
 });
 </script>
 </body>
