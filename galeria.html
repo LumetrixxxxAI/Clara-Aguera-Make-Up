@@ -27,8 +27,9 @@
 .gallery-quote cite{display:block;margin-top:16px;font-family:'Manrope',sans-serif;font-style:normal;font-size:0.66rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--crimson);opacity:0.7;}
 
 .gallery-section{padding:30px 0 100px;background:var(--rose-soft);}
-.masonry{columns:2;column-gap:16px;padding:0 5vw;max-width:860px;margin:0 auto;}
-.masonry-item{break-inside:avoid;margin-bottom:16px;border-radius:16px;overflow:hidden;background:var(--rose);border:1px solid rgba(184,8,8,0.1);cursor:pointer;position:relative;transition:transform .35s ease;}
+.masonry{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;padding:0 5vw;max-width:860px;margin:0 auto;}
+.masonry-item.destacada{grid-column:1 / -1;justify-self:center;width:66%;}
+.masonry-item{min-width:0;border-radius:16px;overflow:hidden;background:var(--rose);border:1px solid rgba(184,8,8,0.1);cursor:pointer;position:relative;transition:transform .35s ease;}
 .masonry-item:hover{transform:scale(1.02);}
 .masonry-item img{width:100%;display:block;border-radius:16px;}
 .masonry-placeholder{width:100%;border-radius:16px;background:var(--rose);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-style:italic;font-size:0.85rem;color:var(--crimson-d);opacity:0.4;}
@@ -50,7 +51,10 @@
 .ig-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;}
 
 @media(max-width:580px){
-  .masonry{columns:1;}
+  .masonry{gap:10px;padding:0 4vw;}
+  .masonry-item.destacada{width:74%;}
+  .masonry-item .overlay{padding:10px;}
+  .overlay-label{font-size:0.75rem;}
   .page-hero{padding:120px 5vw 60px;}
   .gallery-section{padding:20px 0 70px;}
   .ig-band{padding:50px 5vw;}
@@ -87,13 +91,13 @@
 <section class="gallery-section">
   <div class="masonry" id="masonry">
 
+    <div class="masonry-item destacada">
+      <img src="assets/img/editorial-4.webp" alt="Editorial · Look plateado">
+      <div class="overlay"><span class="overlay-label">Editorial · Glam plateado</span></div>
+    </div>
     <div class="masonry-item">
       <img src="assets/img/invitada-3.jfif" alt="Maquillaje invitada 3">
       <div class="overlay"><span class="overlay-label">Invitada · Look romántico</span></div>
-    </div>
-    <div class="masonry-item">
-      <img src="assets/img/editorial-4.webp" alt="Editorial · Look plateado">
-      <div class="overlay"><span class="overlay-label">Editorial · Glam plateado</span></div>
     </div>
     <div class="masonry-item">
       <img src="assets/img/maquillajenovia-1.jfif" alt="Maquillaje de novia">
